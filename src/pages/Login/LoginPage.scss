@@ -29,3 +29,13 @@
     }
   }
 }
+
+.login-success {
+  background: rgba(76, 175, 80, 0.12);
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  color: #8fd19e;
+  font-size: 0.85rem;
+  padding: v.$space-sm;
+  border-radius: v.$radius-sm;
+  margin: 0 0 v.$space-md;
+}

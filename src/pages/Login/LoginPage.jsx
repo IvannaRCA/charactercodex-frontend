@@ -1,14 +1,19 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import AuthCard from "../../components/AuthCard/AuthCard";
 import TextField from "../../components/TextField/TextField";
 import Button from "../../components/Button/Button";
 import { useForm } from "../../hooks/useForm";
-import { useAuth } from "../../hooks/useAuth";
+import { useAuth } from "../../context/AuthContext";
 import "./LoginPage.scss";
 
 function LoginPage() {
+  const location = useLocation();
   const { values, handleChange } = useForm({ email: "", password: "" });
   const { login, error, isSubmitting } = useAuth();
+
+  const successMessage = location.state?.registered
+    ? "Account created. Enter your credentials to continue."
+    : null;
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -26,6 +31,11 @@ function LoginPage() {
         </>
       }
     >
+      {successMessage && (
+        <p className="login-success" role="status">
+          {successMessage}
+        </p>
+      )}
       <form className="login-form" onSubmit={handleSubmit} noValidate>
         <TextField
           id="email"
