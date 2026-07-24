@@ -1,0 +1,60 @@
+@use "../../styles/variables" as v;
+
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: v.$space-md;
+  background: radial-gradient(circle at top, var(--color-glow), transparent 60%);
+
+  &__toggle {
+    position: absolute;
+    top: v.$space-md;
+    right: v.$space-md;
+  }
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-border);
+  border-radius: v.$radius-md;
+  padding: v.$space-xl v.$space-lg;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+
+  &__title {
+    font-family: v.$font-display;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: v.$space-md 0 v.$space-xs;
+    letter-spacing: 0.02em;
+  }
+
+  &__tagline {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin: 0 0 v.$space-lg;
+  }
+
+  &__error {
+    background: rgba(242, 85, 92, 0.12);
+    border: 1px solid rgba(242, 85, 92, 0.4);
+    color: #ffb3b6;
+    font-size: 0.85rem;
+    padding: v.$space-sm;
+    border-radius: v.$radius-sm;
+    margin: 0 0 v.$space-md;
+  }
+
+  &__footer {
+    margin: v.$space-lg 0 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+}

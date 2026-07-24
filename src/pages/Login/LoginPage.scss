@@ -1,0 +1,31 @@
+@use "../../styles/variables" as v;
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-md;
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+  }
+
+  &__remember {
+    display: flex;
+    align-items: center;
+    gap: v.$space-xs;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  &__link {
+    font-size: 0.8rem;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

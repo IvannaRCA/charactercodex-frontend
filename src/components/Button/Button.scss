@@ -1,0 +1,22 @@
+@use '../../styles/variables' as v;
+
+.btn {
+  padding: v.$space-sm v.$space-md;
+  background: var(--color-text);
+  color: var(--color-bg);
+  border: none;
+  border-radius: v.$radius-sm;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform v.$transition-fast, opacity v.$transition-fast;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
