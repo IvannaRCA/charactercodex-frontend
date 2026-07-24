@@ -1,12 +1,15 @@
 import { Outlet } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
 
 function App() {
 
   return (
     <>
-      <main>
-        <Outlet />
-      </main>
+      <AuthProvider>
+        <main>
+          <Outlet />
+        </main>
+      </AuthProvider>
     </>
   )
 }

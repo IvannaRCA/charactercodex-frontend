@@ -1,0 +1,7 @@
+@use "../../styles/variables" as v;
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-md;
+}
