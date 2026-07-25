@@ -1,0 +1,21 @@
+@use "../../styles/variables" as v;
+
+.dashboard-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  @media (min-width: v.$bp-tablet) {
+    flex-direction: row;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+    padding: v.$space-lg;
+
+    @media (max-width: (v.$bp-tablet - 1px)) {
+      padding: v.$space-md;
+    }
+  }
+}

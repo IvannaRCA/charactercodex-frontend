@@ -2,9 +2,10 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider, Navigate } from "react-router-dom";
 
-import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.jsx";
-
 import App from "./App.jsx";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.jsx";
+import Dashboard from "./components/Dashboard/Dashboard.jsx";
+import DashboardPage from "./pages/Dashboard/DashboardPage.jsx";
 import LoginPage from "./pages/Login/LoginPage.jsx";
 import RegisterPage from "./pages/Register/RegisterPage.jsx";
 import { ThemeProvider } from "./context/ThemeContext.jsx";
@@ -22,7 +23,12 @@ const router = createBrowserRouter([
       {
         element: <ProtectedRoute />,
         children: [
-          //{ path: "dashboard", element: <DashboardPage /> },
+          {
+            element: <Dashboard />,
+            children: [
+              { path: "dashboard", element: <DashboardPage /> },
+            ],
+          },
         ],
       },
     ],
