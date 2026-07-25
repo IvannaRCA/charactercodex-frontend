@@ -4,7 +4,7 @@ import {
   login as loginRequest,
   register as registerRequest,
   getCurrentUser,
-} from "../api/authApi";
+} from "../api/apiAuth";
 
 const AuthContext = createContext(null);
 
