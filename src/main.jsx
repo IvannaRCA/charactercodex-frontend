@@ -8,6 +8,7 @@ import Dashboard from "./components/Dashboard/Dashboard.jsx";
 import DashboardPage from "./pages/Dashboard/DashboardPage.jsx";
 import LoginPage from "./pages/Login/LoginPage.jsx";
 import RegisterPage from "./pages/Register/RegisterPage.jsx";
+import ProfilePage from "./pages/Profile/ProfilePage.jsx";
 import { ThemeProvider } from "./context/ThemeContext.jsx";
 
 import "./styles/main.scss";
@@ -27,6 +28,7 @@ const router = createBrowserRouter([
             element: <Dashboard />,
             children: [
               { path: "dashboard", element: <DashboardPage /> },
+              { path: "dashboard/profile", element: <ProfilePage /> },
             ],
           },
         ],

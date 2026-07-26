@@ -1,0 +1,27 @@
+@use "../../styles/variables" as v;
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: v.$space-xs;
+  padding: v.$space-lg v.$space-md;
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-border);
+  border-radius: v.$radius-md;
+  text-align: center;
+
+  &__value {
+    font-family: v.$font-display;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-gold-light);
+  }
+
+  &__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+}

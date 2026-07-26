@@ -1,8 +1,10 @@
+import { extractErrorMessage } from "../utils/extractErrorMessage";
 import { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   login as loginRequest,
   register as registerRequest,
+  updateProfile as updateProfileRequest,
   getCurrentUser,
 } from "../api/apiAuth";
 
@@ -44,10 +46,8 @@ export function AuthProvider({ children }) {
 
       navigate("/dashboard");
     } catch (err) {
-      setError(
-        err.response?.data?.message?.[0] ||
-          "Invalid email or password. Check your credentials and try again."
-      );
+      setError(extractErrorMessage(err, "Invalid email or password. Check your credentials and try again."));
+      throw err;
     } finally {
       setIsSubmitting(false);
     }
@@ -61,10 +61,8 @@ export function AuthProvider({ children }) {
       await registerRequest({ name, email, password });
       navigate("/login", { state: { registered: true } });
     } catch (err) {
-      setError(
-        err.response?.data?.message?.[0] ||
-          "Could not create your account. Please try again."
-      );
+      setError(extractErrorMessage(err, "Could not create your account. Please try again."));
+      throw err;
     } finally {
       setIsSubmitting(false);
     }
@@ -78,12 +76,30 @@ export function AuthProvider({ children }) {
     navigate("/login");
   };
 
+  const updateProfile = async ({ name, email }) => {
+    setError("");
+    setIsSubmitting(true);
+
+    try {
+      const updatedUser = await updateProfileRequest({ name, email });
+      localStorage.setItem("user", JSON.stringify(updatedUser));
+      setUser(updatedUser);
+      return updatedUser;
+    } catch (err) {
+      setError(extractErrorMessage(err, "Could not update your profile."));
+      throw err;
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const value = {
     user,
     token,
     isAuthenticated: Boolean(token),
     login,
     register,
+    updateProfile,
     logout,
     error,
     isSubmitting,

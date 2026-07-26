@@ -15,3 +15,6 @@ export const login = (credentials) =>
 
 export const getCurrentUser = () =>
   apiInstance.get("/auth/me").then((res) => res.data);
+
+export const updateProfile = (data) =>
+  apiInstance.put("/auth/me", data).then((res) => res.data);
