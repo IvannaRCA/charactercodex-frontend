@@ -112,6 +112,12 @@ npm install
 
 ---
 
+## 🗺️ User Flow
+
+![User Flow](docs/user-flow.png)
+
+---
+
 ## ▶️ Running the Development Server
 
 Start the application:
