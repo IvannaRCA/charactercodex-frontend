@@ -20,14 +20,4 @@
     gap: v.$space-sm;
     justify-content: flex-end;
   }
-
-  &__cancel {
-    background: transparent;
-    color: var(--color-text-muted);
-    border: 1px solid var(--color-surface-border);
-
-    &:hover:not(:disabled) {
-      color: var(--color-text);
-    }
-  }
 }

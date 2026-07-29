@@ -1,0 +1,27 @@
+@use "../../styles/variables" as v;
+
+.character-inventory-setup-page {
+  max-width: 700px;
+
+  header {
+    margin-bottom: v.$space-lg;
+
+    h1 {
+      font-family: v.$font-display;
+      font-size: 1.6rem;
+      margin: 0 0 v.$space-xs;
+      color: var(--color-text);
+    }
+
+    p {
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__actions {
+    margin-top: v.$space-lg;
+    display: flex;
+    justify-content: flex-end;
+  }
+}

@@ -1,4 +1,4 @@
-import { extractErrorMessage } from "../utils/extractErrorMessage";
+import { extractErrorMessage } from "../utils/extractErrorMessage.js";
 import { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -46,7 +46,12 @@ export function AuthProvider({ children }) {
 
       navigate("/dashboard");
     } catch (err) {
-      setError(extractErrorMessage(err, "Invalid email or password. Check your credentials and try again."));
+      setError(
+        extractErrorMessage(
+          err,
+          "Invalid email or password. Check your credentials and try again.",
+        ),
+      );
       throw err;
     } finally {
       setIsSubmitting(false);
@@ -61,7 +66,12 @@ export function AuthProvider({ children }) {
       await registerRequest({ name, email, password });
       navigate("/login", { state: { registered: true } });
     } catch (err) {
-      setError(extractErrorMessage(err, "Could not create your account. Please try again."));
+      setError(
+        extractErrorMessage(
+          err,
+          "Could not create your account. Please try again.",
+        ),
+      );
       throw err;
     } finally {
       setIsSubmitting(false);

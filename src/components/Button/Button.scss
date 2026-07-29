@@ -19,4 +19,14 @@
     opacity: 0.6;
     cursor: not-allowed;
   }
+
+  &.cancel {
+    background-color: transparent;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-text-muted);
+
+    &:hover:not(:disabled) {
+      color: var(--color-text);
+    }
+  }
 }

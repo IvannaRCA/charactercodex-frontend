@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
+import { getCharacters } from "../../api/apiCharacter";
 import StatCard from "../../components/StatCard/StatCard";
-import EditProfileForm from "../../components/EditProfileForm/EditProfileForm"
+import EditProfileForm from "../../components/EditProfileForm/EditProfileForm";
 import "./ProfilePage.scss";
 
 function getInitials(name) {
@@ -17,8 +18,13 @@ function getInitials(name) {
 function ProfilePage() {
   const { user } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
+  const [totalCharacters, setTotalCharacters] = useState(null);
 
-  const totalCharacters = "—"; // TODO: conectar con characterApi cuando exista
+  useEffect(() => {
+    getCharacters()
+      .then((list) => setTotalCharacters(list.length))
+      .catch(() => setTotalCharacters(0));
+  }, []);
 
   return (
     <div className="profile-page">
@@ -33,7 +39,7 @@ function ProfilePage() {
       </header>
 
       <section className="profile-page__stats" aria-label="Account statistics">
-        <StatCard label="Total Characters" value={totalCharacters} />
+        <StatCard label="Total Characters" value={totalCharacters ?? "…"} />
         <StatCard label="Account Role" value={user?.roles?.[0] ?? "USER"} />
       </section>
 
@@ -41,21 +47,14 @@ function ProfilePage() {
         <div className="profile-page__section-header">
           <h2 id="details-title">Account details</h2>
           {!isEditing && (
-            <button
-              type="button"
-              className="profile-page__edit-btn"
-              onClick={() => setIsEditing(true)}
-            >
+            <button type="button" className="profile-page__edit-btn" onClick={() => setIsEditing(true)}>
               Edit
             </button>
           )}
         </div>
 
         {isEditing ? (
-          <EditProfileForm
-            onCancel={() => setIsEditing(false)}
-            onSuccess={() => setIsEditing(false)}
-          />
+          <EditProfileForm onCancel={() => setIsEditing(false)} onSuccess={() => setIsEditing(false)} />
         ) : (
           <dl className="profile-page__detail-list">
             <div className="profile-page__detail-row">
@@ -72,6 +71,5 @@ function ProfilePage() {
     </div>
   );
 }
-
 
 export default ProfilePage;

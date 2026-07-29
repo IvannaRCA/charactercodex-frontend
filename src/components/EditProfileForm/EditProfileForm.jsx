@@ -17,7 +17,7 @@ function EditProfileForm({ onCancel, onSuccess }) {
       await updateProfile(values);
       onSuccess();
     } catch {
-      // el error ya queda expuesto vía useAuth().error
+      
     }
   };
 
@@ -52,7 +52,7 @@ function EditProfileForm({ onCancel, onSuccess }) {
         <Button
           type="button"
           onClick={onCancel}
-          className="edit-profile-form__cancel"
+          className="cancel"
         >
           Cancel
         </Button>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getCharacters } from "../../api/apiCharacter";
-import "./CharactersListPage.scss";
+import "./CharacterListPage.scss";
 
 function CharactersListPage() {
   const [characters, setCharacters] = useState([]);
