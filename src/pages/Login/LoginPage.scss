@@ -1,0 +1,41 @@
+@use "../../styles/variables" as v;
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-md;
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+  }
+
+  &__remember {
+    display: flex;
+    align-items: center;
+    gap: v.$space-xs;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  &__link {
+    font-size: 0.8rem;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.login-success {
+  background: rgba(76, 175, 80, 0.12);
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  color: #8fd19e;
+  font-size: 0.85rem;
+  padding: v.$space-sm;
+  border-radius: v.$radius-sm;
+  margin: 0 0 v.$space-md;
+}

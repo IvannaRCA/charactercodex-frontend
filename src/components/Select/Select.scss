@@ -1,0 +1,91 @@
+@use "../../styles/variables" as v;
+
+.rich-select {
+  position: relative;
+  text-align: left;
+
+  &__label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: v.$space-xs;
+  }
+
+  &__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: v.$space-sm v.$space-md;
+    background: var(--color-input-bg);
+    border: 1px solid var(--color-input-border);
+    border-radius: v.$radius-sm;
+    color: var(--color-text);
+    font-family: v.$font-body;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-align: left;
+
+    &:focus-visible {
+      border-color: var(--color-arcane);
+    }
+  }
+
+  &__placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &__chevron {
+    color: var(--color-text-muted);
+    margin-left: v.$space-sm;
+    flex-shrink: 0;
+  }
+
+  &__list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    max-height: 280px;
+    overflow-y: auto;
+    margin: 0;
+    padding: v.$space-xs;
+    list-style: none;
+    background: var(--color-surface);
+    border: 1px solid var(--color-surface-border);
+    border-radius: v.$radius-sm;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  &__option {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: v.$space-sm v.$space-md;
+    border-radius: v.$radius-sm;
+    cursor: pointer;
+
+    &--active {
+      background: var(--color-input-bg);
+    }
+
+    &--selected &-name {
+      color: var(--color-gold-light);
+    }
+  }
+
+  &__option-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  &__option-description {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+  }
+}

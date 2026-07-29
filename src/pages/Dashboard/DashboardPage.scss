@@ -1,0 +1,58 @@
+@use "../../styles/variables" as v;
+
+.dashboard-page {
+  &__header {
+    margin-bottom: v.$space-xl;
+    max-width: 560px;
+
+    h1 {
+      font-family: v.$font-display;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 v.$space-xs;
+      color: var(--color-text);
+    }
+
+    p {
+      color: var(--color-text-muted);
+      margin: 0 0 v.$space-md;
+      line-height: 1.5;
+    }
+  }
+
+  &__cta {
+    display: inline-block;
+    padding: v.$space-sm v.$space-lg;
+    background: var(--color-text);
+    color: var(--color-bg);
+    border-radius: v.$radius-sm;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  &__future {
+    background: var(--color-surface);
+    border: 1px dashed var(--color-surface-border);
+    border-radius: v.$radius-md;
+    padding: v.$space-lg;
+    max-width: 480px;
+
+    h2 {
+      font-family: v.$font-display;
+      font-size: 1.2rem;
+      margin: 0 0 v.$space-md;
+      color: var(--color-gold-light);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: v.$space-md;
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: v.$space-xs;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+@use "../../styles/variables" as v;
+
+.edit-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-md;
+
+  &__error {
+    background: rgba(242, 85, 92, 0.12);
+    border: 1px solid rgba(242, 85, 92, 0.4);
+    color: #ffb3b6;
+    font-size: 0.85rem;
+    padding: v.$space-sm;
+    border-radius: v.$radius-sm;
+    margin: 0;
+  }
+
+  &__actions {
+    display: flex;
+    gap: v.$space-sm;
+    justify-content: flex-end;
+  }
+}

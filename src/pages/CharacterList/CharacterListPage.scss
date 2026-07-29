@@ -1,0 +1,99 @@
+@use "../../styles/variables" as v;
+
+.characters-list-page {
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: v.$space-md;
+    margin-bottom: v.$space-lg;
+    flex-wrap: wrap;
+
+    h1 {
+      font-family: v.$font-display;
+      font-size: 1.8rem;
+      margin: 0 0 v.$space-xs;
+      color: var(--color-text);
+    }
+
+    p {
+      color: var(--color-text-muted);
+      margin: 0;
+    }
+  }
+
+  &__new {
+    padding: v.$space-sm v.$space-md;
+    background: var(--color-text);
+    color: var(--color-bg);
+    border-radius: v.$radius-sm;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  &__empty {
+    text-align: center;
+    padding: v.$space-xl;
+    background: var(--color-surface);
+    border: 1px dashed var(--color-surface-border);
+    border-radius: v.$radius-md;
+
+    h2 {
+      font-family: v.$font-display;
+      margin: 0 0 v.$space-xs;
+      color: var(--color-text);
+    }
+
+    p {
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: v.$space-md;
+  }
+}
+
+.character-card {
+  display: block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-border);
+  border-radius: v.$radius-md;
+  padding: v.$space-lg;
+  text-decoration: none;
+  transition: transform v.$transition-fast, border-color v.$transition-fast;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-gold);
+  }
+
+  &__level {
+    display: inline-block;
+    background: var(--color-input-bg);
+    color: var(--color-gold-light);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: v.$space-sm;
+  }
+
+  h2 {
+    font-family: v.$font-display;
+    font-size: 1.2rem;
+    margin: 0 0 v.$space-xs;
+    color: var(--color-text);
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+  }
+}

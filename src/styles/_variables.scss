@@ -1,0 +1,47 @@
+:root {
+  --color-bg: #282c36;
+  --color-surface: #1c2035;
+  --color-surface-border: rgba(201, 162, 39, 0.2);
+  --color-gold: #c9a227;
+  --color-gold-light: #e4c766;
+  --color-arcane: #8c7cf0;
+  --color-text: #ede8da;
+  --color-text-muted: #9296aa;
+  --color-danger: #f2555c;
+  --color-input-bg: rgba(255, 255, 255, 0.04);
+  --color-input-border: rgba(255, 255, 255, 0.1);
+  --color-glow: rgba(161, 133, 41, 0.06);
+}
+
+[data-theme="light"] {
+  --color-bg: #ede6d6;
+  --color-surface: #faf6ec;
+  --color-surface-border: rgba(138, 109, 27, 0.25);
+  --color-gold: #8a6d1b;
+  --color-gold-light: #6b5417;
+  --color-arcane: #5b4fc4;
+  --color-text: #2a2418;
+  --color-text-muted: #6b6455;
+  --color-danger: #b23a3f;
+  --color-input-bg: rgba(0, 0, 0, 0.035);
+  --color-input-border: rgba(0, 0, 0, 0.12);
+  --color-glow: rgba(138, 109, 27, 0.08);
+}
+
+$font-display: "Cormorant Garamond", serif;
+$font-body: "Inter", system-ui, sans-serif;
+
+$space-xs: 0.5rem;
+$space-sm: 0.75rem;
+$space-md: 1.25rem;
+$space-lg: 2rem;
+$space-xl: 3rem;
+
+$radius-sm: 8px;
+$radius-md: 14px;
+
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+
+$bp-tablet: 768px;
+$bp-desktop: 1024px;

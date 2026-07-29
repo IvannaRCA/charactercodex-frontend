@@ -1,0 +1,166 @@
+@use "../../styles/variables" as v;
+
+.character-detail-page {
+  max-width: 760px;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: v.$space-md;
+    margin-bottom: v.$space-lg;
+
+    h1 {
+      font-family: v.$font-display;
+      font-size: 1.8rem;
+      margin: v.$space-xs 0;
+      color: var(--color-text);
+    }
+
+    p {
+      margin: 0;
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+    }
+  }
+
+  &__level {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gold-light);
+  }
+
+  &__actions {
+    display: flex;
+    gap: v.$space-sm;
+  }
+
+  &__edit,
+  &__delete {
+    padding: v.$space-xs v.$space-md;
+    border-radius: v.$radius-sm;
+    font-size: 0.85rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--color-surface-border);
+    background: transparent;
+    color: var(--color-text);
+
+    &:hover {
+      border-color: var(--color-gold);
+      color: var(--color-gold-light);
+    }
+  }
+
+  &__delete:hover {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger);
+    color: var(--color-text);
+  }
+
+  &__attributes {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: v.$space-sm;
+    margin-bottom: v.$space-lg;
+
+    @media (max-width: (v.$bp-tablet - 1px)) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-surface-border);
+    border-radius: v.$radius-md;
+    padding: v.$space-lg;
+    margin-bottom: v.$space-md;
+
+    h2 {
+      font-family: v.$font-display;
+      font-size: 1.1rem;
+      margin: 0 0 v.$space-xs;
+      color: var(--color-text);
+    }
+
+    p {
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+      margin: 0 0 v.$space-md;
+    }
+  }
+
+  &__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  &__inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: v.$space-md;
+
+    p {
+      margin: v.$space-xs 0 0;
+      color: var(--color-text);
+      font-weight: 500;
+    }
+  }
+
+  &__object-list,
+  &__spell-list {
+    list-style: none;
+    margin: v.$space-md 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-xs;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      padding: v.$space-xs 0;
+      border-bottom: 1px solid var(--color-surface-border);
+      font-size: 0.9rem;
+      color: var(--color-text);
+
+      span {
+        color: var(--color-text-muted);
+      }
+    }
+  }
+}
+
+.stat-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: v.$space-md;
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-border);
+  border-radius: v.$radius-md;
+
+  &__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  &__value {
+    font-family: v.$font-display;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  &__modifier {
+    font-size: 0.8rem;
+    color: var(--color-gold-light);
+  }
+}
