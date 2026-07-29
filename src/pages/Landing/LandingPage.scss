@@ -1,0 +1,140 @@
+@use "../../styles/variables" as v;
+
+.landing-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: v.$space-md v.$space-lg;
+    border-bottom: 1px solid var(--color-surface-border);
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: v.$space-sm;
+    font-family: v.$font-display;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--color-text);
+
+    .auth-seal {
+      width: 32px;
+      height: 32px;
+      margin: 0;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: v.$space-md;
+  }
+
+  &__link,
+  &__link-btn {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+
+    &:hover {
+      color: var(--color-text);
+    }
+  }
+
+  &__cta {
+    padding: v.$space-xs v.$space-md;
+    background: var(--color-text);
+    color: var(--color-bg);
+    border-radius: v.$radius-sm;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform v.$transition-fast;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  &__hero {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: v.$space-xl v.$space-lg;
+    text-align: center;
+
+    h1 {
+      font-family: v.$font-display;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin: 0 0 v.$space-md;
+      color: var(--color-text);
+
+      em {
+        color: var(--color-gold-light);
+        font-style: normal;
+      }
+    }
+
+    p {
+      color: var(--color-text-muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin: 0 0 v.$space-lg;
+    }
+  }
+
+  &__hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: v.$space-md;
+    flex-wrap: wrap;
+  }
+
+  &__features {
+    max-width: 960px;
+    margin: v.$space-xl auto;
+    padding: 0 v.$space-lg;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: v.$space-md;
+
+    @media (max-width: (v.$bp-tablet - 1px)) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__feature {
+    background: var(--color-surface);
+    border: 1px solid var(--color-surface-border);
+    border-radius: v.$radius-md;
+    padding: v.$space-lg;
+    text-align: left;
+
+    h2 {
+      font-family: v.$font-display;
+      font-size: 1.2rem;
+      margin: 0 0 v.$space-xs;
+      color: var(--color-gold-light);
+    }
+
+    p {
+      margin: 0;
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+  }
+
+  &__footer {
+    margin-top: auto;
+    text-align: center;
+    padding: v.$space-lg;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--color-surface-border);
+  }
+}
