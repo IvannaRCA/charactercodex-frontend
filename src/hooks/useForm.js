@@ -11,7 +11,7 @@ export function useForm(initialValues) {
     }));
   };
 
-  const reset = () => setValues(initialValues);
+  const reset = (newValues) => setValues(newValues ?? initialValues);
 
   return { values, handleChange, reset };
 }

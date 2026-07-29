@@ -1,8 +1,18 @@
 import "./Button.scss";
 
-function Button({ children, isLoading, loadingText, ...buttonProps }) {
+function Button({
+  children,
+  isLoading,
+  loadingText,
+  className = "",
+  ...buttonProps
+}) {
   return (
-    <button className="btn" disabled={isLoading} {...buttonProps}>
+    <button
+      className={`btn ${className}`.trim()}
+      disabled={isLoading}
+      {...buttonProps}
+    >
       {isLoading ? loadingText ?? "Loading…" : children}
     </button>
   );

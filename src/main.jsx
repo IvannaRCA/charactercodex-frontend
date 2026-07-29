@@ -10,9 +10,13 @@ import DashboardPage from "./pages/Dashboard/DashboardPage.jsx";
 import LoginPage from "./pages/Login/LoginPage.jsx";
 import RegisterPage from "./pages/Register/RegisterPage.jsx";
 import ProfilePage from "./pages/Profile/ProfilePage.jsx";
+import CharacterListPage from "./pages/CharacterList/CharacterListPage.jsx";
+import CharacterFormPage from "./pages/CharacterForm/CharacterFormPage.jsx";
+import CharacterDetailPage from "./pages/CharacterDetail/CharacterDetailPage.jsx";
 import { ThemeProvider } from "./context/ThemeContext.jsx";
 
 import "./styles/main.scss";
+import InventorySetupPage from "./pages/InventorySetup/InventorySetupPage.jsx";
 
 const router = createBrowserRouter([
   {
@@ -30,6 +34,11 @@ const router = createBrowserRouter([
             children: [
               { path: "dashboard", element: <DashboardPage /> },
               { path: "dashboard/profile", element: <ProfilePage /> },
+              { path: "dashboard/characters", element: <CharacterListPage /> },
+              { path: "dashboard/characters/new", element: <CharacterFormPage /> },
+              { path: "dashboard/characters/:id", element: <CharacterDetailPage /> },
+              { path: "dashboard/characters/:id/inventory-setup", element: <InventorySetupPage /> },
+              { path: "dashboard/characters/:id/edit", element: <CharacterFormPage /> },
             ],
           },
         ],
